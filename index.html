@@ -74,6 +74,13 @@
 
   <section class="section wrap" id="real-world" aria-labelledby="real-heading">
     <div class="section-top"><h2 id="real-heading">Real World</h2><p class="section-summary">Four manipulation tasks on a dexterous arm–hand platform. Explore camera recordings alongside the tactile observation view.</p></div>
+    <section class="experimental-platform" aria-labelledby="platform-heading">
+      <h3 id="platform-heading">Experimental Platform</h3>
+      <div class="platform-content">
+        <img src="assets/figures/platform.webp" loading="lazy" width="1600" height="626" alt="Real-world platform with RGB-D scene observations and distributed tactile observations">
+        <p>A CGX C6 arm with an Inspire Robots RH56DFTP tactile hand and an Orbbec Femto Mega RGB-D camera. The hand supplies 1,062 distributed taxels. Each task uses 40 expert demonstrations, one training seed per method, and 30 evaluation trials.</p>
+      </div>
+    </section>
     <div class="showcase-heading"><span>SELECTED ROLLOUTS</span><button id="hero-motion" class="text-button" type="button" aria-pressed="false">Pause previews <span aria-hidden="true">Ⅱ</span></button></div>
     <div class="hero-mosaic">
       <a href="#real-world-tasks" class="hero-tile" data-task-link="drawer"><video muted loop playsinline autoplay preload="none" poster="assets/posters/hero-drawer.jpg" data-src="assets/videos/hero-drawer.mp4" aria-label="Drawer manipulation preview"></video><span class="tile-caption"><span>01</span> Drawer manipulation <b aria-hidden="true">↗</b></span></a>
@@ -96,7 +103,6 @@
       <div class="tactile-player"><div class="player-top"><span><span class="heatmap-icon" aria-hidden="true">▦</span> VISION + TACTILE OBSERVATIONS</span><label>Recording <select id="tactile-take" aria-label="Tactile observation recording"></select></label></div><video id="tactile-video" controls muted playsinline preload="none" poster="assets/posters/drawer-contact-01.jpg" aria-label="Drawer vision and tactile observation recording"></video></div>
       <p class="media-note">Camera and tactile recordings are separate rollouts; playback is independent. All recordings are silent.</p>
     </div>
-    <details class="platform-details"><summary><span>Experimental platform</span><span>CGX C6 · Inspire RH56DFTP · Orbbec Femto Mega <b aria-hidden="true">+</b></span></summary><div class="platform-content"><img src="assets/figures/platform.webp" loading="lazy" width="1600" height="626" alt="Real-world platform with RGB-D scene observations and distributed tactile observations"><p>A CGX C6 arm with an Inspire Robots RH56DFTP tactile hand and an Orbbec Femto Mega RGB-D camera. The hand supplies 1,062 distributed taxels. Each task uses 40 expert demonstrations, one training seed per method, and 30 evaluation trials.</p></div></details>
   </section>
 
   <section class="section real-results-section" id="real-world-results" aria-labelledby="real-results-heading"><div class="wrap">
