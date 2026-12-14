@@ -19,8 +19,9 @@
   line-height:1.17;
   text-wrap:balance;
 }
-.title-accent,.title-initial{color:var(--accent)}
-.title-initial{
+.title-accent,.title-initial{
+  color:var(--accent);
+  font-family:inherit;
   font-size:1.16em;
   font-weight:900;
 }
