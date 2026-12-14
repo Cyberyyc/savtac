@@ -31,6 +31,7 @@ const taskContent = {
   }
 };
 let activeTask = 'drawer';
+let heroPaused = reducedMotion.matches;
 let simPaused = reducedMotion.matches;
 const inView = new WeakSet();
 
@@ -44,11 +45,14 @@ function playQuietly(video) {
   loadVideo(video);
   video.play()?.catch(() => {});
 }
+function isPausedGroup(video) {
+  return video.closest('.hero-mosaic') ? heroPaused : simPaused;
+}
 const motionObserver = new IntersectionObserver((entries) => {
   entries.forEach(({ target: video, isIntersecting }) => {
     if (isIntersecting) {
       inView.add(video);
-      if (!simPaused && !document.hidden) playQuietly(video);
+      if (!isPausedGroup(video) && !document.hidden) playQuietly(video);
     } else {
       inView.delete(video);
       video.pause();
@@ -56,6 +60,7 @@ const motionObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.18 });
 
+$$('.hero-mosaic video').forEach(v => { v.autoplay = false; motionObserver.observe(v); });
 for (let i = 1; i <= 8; i++) {
   const number = String(i).padStart(2, '0');
   const cell = document.createElement('div');
@@ -100,7 +105,12 @@ function updateMotionGroup(selector, paused) {
     else if (inView.has(video)) playQuietly(video);
   });
 }
+motionButton($('#hero-motion'), heroPaused, 'previews');
 motionButton($('#sim-motion'), simPaused, 'all');
+$('#hero-motion').addEventListener('click', () => {
+  heroPaused = !heroPaused; motionButton($('#hero-motion'), heroPaused, 'previews');
+  updateMotionGroup('.hero-mosaic video', heroPaused);
+});
 $('#sim-motion').addEventListener('click', () => {
   simPaused = !simPaused; motionButton($('#sim-motion'), simPaused, 'all');
   updateMotionGroup('.sim-cell video', simPaused);
@@ -108,14 +118,15 @@ $('#sim-motion').addEventListener('click', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) $$('video').forEach(v => v.pause());
   else {
+    updateMotionGroup('.hero-mosaic video', heroPaused);
     updateMotionGroup('.sim-cell video', simPaused);
   }
 });
 reducedMotion.addEventListener('change', ({matches}) => {
   if (matches) {
-    simPaused = true;
-    motionButton($('#sim-motion'), true, 'all');
-    updateMotionGroup('.sim-cell video', true);
+    heroPaused = simPaused = true;
+    motionButton($('#hero-motion'), true, 'previews'); motionButton($('#sim-motion'), true, 'all');
+    updateMotionGroup('.hero-mosaic video', true); updateMotionGroup('.sim-cell video', true);
   }
 });
 
@@ -165,6 +176,7 @@ $$('[role="tab"]').forEach((tab, i, tabs) => {
     if (next !== undefined) { event.preventDefault(); chooseTask(tabs[next].dataset.task, true); }
   });
 });
+$$('[data-task-link]').forEach(link => link.addEventListener('click', () => chooseTask(link.dataset.taskLink)));
 $('#camera-take').addEventListener('change', event => setRecording($('#camera-video'), event.target.value, `${taskContent[activeTask].name} camera recording`));
 $('#tactile-take').addEventListener('change', event => setRecording($('#tactile-video'), event.target.value, `${taskContent[activeTask].name} vision and tactile observation recording`));
 chooseTask('drawer');

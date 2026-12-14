@@ -11,8 +11,8 @@
   <meta property="og:description" content="Adaptive contact-aware fusion for dexterous manipulation. Real-world demonstrations and 53-task benchmark results.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9b77338">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=415ed48">
+  <script src="app.js?v=415ed48" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,10 +31,14 @@
       <span class="title-accent">SavTac:</span> <strong class="title-initial">S</strong>patially <strong class="title-initial">A</strong>ligned <strong class="title-initial">V</strong>isuo-<strong class="title-initial">Tac</strong>tile<br class="desktop-break"> Policy for Dexterous Manipulation
     </h1>
     <div class="hero-actions"><a class="button primary" href="#method">Method <span aria-hidden="true">↓</span></a><a class="button secondary" href="#simulation-results">Simulation Results <span aria-hidden="true">↗</span></a></div>
-    <div class="metrics" aria-label="Project metrics">
-      <a class="metric" href="#simulation"><span class="metric-value">53</span><span class="metric-label">Simulation tasks</span><span class="metric-note">Adroit + Meta-World</span></a>
-      <a class="metric" href="#simulation-results"><span class="metric-value">80.3<span>%</span></span><span class="metric-label">Average success rate</span></a>
+    <div class="showcase-heading"><button id="hero-motion" class="text-button" type="button" aria-pressed="false">Pause previews <span aria-hidden="true">Ⅱ</span></button></div>
+    <div class="hero-mosaic">
+      <a href="#real-world-tasks" class="hero-tile" data-task-link="drawer"><video muted loop playsinline autoplay preload="none" poster="assets/posters/hero-drawer.jpg" data-src="assets/videos/hero-drawer.mp4" aria-label="Drawer manipulation preview"></video><span class="tile-caption"><span>01</span> Drawer manipulation <b aria-hidden="true">↗</b></span></a>
+      <a href="#real-world-tasks" class="hero-tile" data-task-link="pouring"><video muted loop playsinline autoplay preload="none" poster="assets/posters/hero-pouring.jpg" data-src="assets/videos/hero-pouring.mp4" aria-label="Glass-to-glass pouring preview"></video><span class="tile-caption"><span>02</span> Glass-to-glass pouring <b aria-hidden="true">↗</b></span></a>
+      <a href="#real-world-tasks" class="hero-tile" data-task-link="plug"><video muted loop playsinline autoplay preload="none" poster="assets/posters/hero-plug.jpg" data-src="assets/videos/hero-plug.mp4" aria-label="Plug insertion preview"></video><span class="tile-caption"><span>03</span> Plug insertion <b aria-hidden="true">↗</b></span></a>
+      <a href="#real-world-tasks" class="hero-tile" data-task-link="pick"><video muted loop playsinline autoplay preload="none" poster="assets/posters/hero-pick-place.jpg" data-src="assets/videos/hero-pick-place.mp4" aria-label="Pick-and-place preview"></video><span class="tile-caption"><span>04</span> Pick-and-place <b aria-hidden="true">↗</b></span></a>
     </div>
+    <p class="media-note">Select a task to view full recordings and tactile observations.</p>
   </section>
 
   <section class="section method-section" id="method" aria-labelledby="method-heading">
