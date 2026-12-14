@@ -23,4 +23,8 @@
   line-height:1.15;
   text-wrap:balance;
 }
+.title-initial{
+  font-size:1.16em;
+  font-weight:900;
+}
 .metrics>a:hover .metric-label,.metrics>a:focus-visible .metric-label{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
