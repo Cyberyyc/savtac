@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=415ed48">
-  <script src="app.js?v=415ed48" defer></script>
+  <script src="app.js?v=success-rate" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -61,14 +61,14 @@
     <p class="media-note">Selected simulation recordings. Videos loop independently.</p>
     <div class="results-panel" id="simulation-results">
       <div class="results-header"><h3>Simulation Results</h3><label class="chart-label">Benchmark group<select id="chart-group"><option value="5">All 53 tasks</option value="0">Adroit · 3 tasks</option><option value="1">Meta-World Easy · 28 tasks</option><option value="2">Meta-World Medium · 11 tasks</option><option value="3">Meta-World Hard · 6 tasks</option><option value="4">Meta-World Very Hard · 5 tasks</option></select></label></div>
-      <div id="benchmark-chart" class="bar-chart" role="img" aria-label="Average SR5: DP 68.5, DP3 72.4, 3D-ViTac 73.6, AdapTac 75.6, Ours 80.3 percent"></div>
+      <div id="benchmark-chart" class="bar-chart" role="img" aria-label="Average success rate: DP 68.5, DP3 72.4, 3D-ViTac 73.6, AdapTac 75.6, Ours 80.3 percent"></div>
       <div class="chart-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
-      <p class="chart-note">SR5 (%) · Mean ± population SD across three seeds. Whiskers show one SD.</p>
+      <p class="chart-note">Success rate (%) · Mean ± population SD across three seeds. Whiskers show one SD.</p>
     </div>
-    <details class="protocol"><summary>How to read these results <span aria-hidden="true">+</span></summary><div><p><strong>SR5</strong> averages the five best checkpoint success rates within each training run; the reported mean and population standard deviation are then computed across three seeds. Every checkpoint is evaluated over 20 episodes, and each method is trained for 2,000 epochs with 10 demonstrations per task.</p><p>The overall 53-task average is task-weighted. These are best-five-checkpoint results, rather than final-checkpoint success rates. Gains are concentrated in Adroit and the harder Meta-World groups; DP3 has the highest Easy-group mean (91.2%).</p></div></details>
+    <details class="protocol"><summary>How to read these results <span aria-hidden="true">+</span></summary><div><p>For each training run, we average the success rates of the five best checkpoints. We then report the mean and population standard deviation across three seeds. Every checkpoint is evaluated over 20 episodes, and each method is trained for 2,000 epochs with 10 demonstrations per task.</p><p>The overall 53-task average is task-weighted. Gains are concentrated in Adroit and the harder Meta-World groups; DP3 has the highest Easy-group mean (91.2%).</p></div></details>
     <div class="task-results-heading"><h3>Task-Level Results</h3><span class="best-key"><i></i> Best mean in each row</span></div>
     <div class="table-controls"><label><span>Search tasks</span><input id="task-search" type="search" placeholder="Find a task…"></label><label><span>Task group</span><select id="task-filter"><option value="all">All benchmarks</option><option>Adroit</option><option>Meta-World / Easy</option><option>Meta-World / Medium</option><option>Meta-World / Hard</option><option>Meta-World / Very Hard</option></select></label><label><span>Order</span><select id="task-sort"><option value="source">Benchmark order</option><option value="gain">Gain over AdapTac</option><option value="name">Task name</option></select></label></div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Task-level simulation results; scroll horizontally on small screens"><table id="task-results"><caption class="sr-only">Task-level simulation SR5 percentages, mean plus or minus standard deviation across three seeds.</caption><thead><tr><th scope="col">Benchmark / Task</th><th scope="col">DP</th><th scope="col">DP3</th><th scope="col">3D-ViTac</th><th scope="col">AdapTac</th><th scope="col" class="ours-col">Ours</th></tr></thead><tbody id="task-rows"></tbody></table></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Task-level simulation results; scroll horizontally on small screens"><table id="task-results"><caption class="sr-only">Task-level simulation success rates, reported as percentages with mean plus or minus standard deviation across three seeds.</caption><thead><tr><th scope="col">Benchmark / Task</th><th scope="col">DP</th><th scope="col">DP3</th><th scope="col">3D-ViTac</th><th scope="col">AdapTac</th><th scope="col" class="ours-col">Ours</th></tr></thead><tbody id="task-rows"></tbody></table></div>
     <div class="table-footer"><p id="table-count" aria-live="polite"></p><button class="button secondary" id="show-tasks" type="button">Show all 53 tasks <span aria-hidden="true">↓</span></button></div>
     <p id="results-error" role="alert" hidden>Results could not be loaded. Please refresh the page to try again.</p>
   </section>
@@ -107,7 +107,7 @@
       <tr><th scope="row">AdapTac</th><td>14/30</td><td>16/30</td><td>5/30</td><td>16/30</td><td>42.5</td></tr>
       <tr class="ours-row"><th scope="row">Ours</th><td class="best">15/30</td><td class="best">18/30</td><td class="best">9/30</td><td class="best">21/30</td><td class="best">52.5</td></tr>
     </tbody></table></div>
-    <div class="evaluation-note"><p><strong>Reading the evidence.</strong> Results use one training seed per method and task; comparisons are descriptive. Precise insertion remains challenging, with 9/30 successes. The videos show selected rollouts.</p><p><strong>Cumulative ablations.</strong> Average simulation SR5 decreases from 80.3% to 78.4% without contrastive training, to 76.6% after additionally replacing CMGCA with concatenation, and to 72.8% after also replacing the GNN with an MLP.</p></div>
+    <div class="evaluation-note"><p><strong>Reading the evidence.</strong> Results use one training seed per method and task; comparisons are descriptive. Our policy succeeded in 9 of 30 plug-insertion trials (30% success rate). The videos show selected rollouts.</p><p><strong>Cumulative ablations.</strong> The average simulation success rate decreases from 80.3% to 78.4% without contrastive training, to 76.6% after additionally replacing CMGCA with concatenation, and to 72.8% after also replacing the GNN with an MLP.</p></div>
   </div></section>
 </main>
 <footer class="site-footer wrap"><p>Supplementary project page</p><a href="#main">Back to top ↑</a></footer>

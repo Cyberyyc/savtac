@@ -188,7 +188,7 @@ function drawChart() {
   const group = Number($('#chart-group').value);
   const pairs = results.models.map(model => [model, ...results.aggregate[model][group]]);
   $('#benchmark-chart').innerHTML = pairs.map(([model, mean, sd]) => `<div class="bar-row ${model === 'Ours' ? 'ours' : ''}"><span class="bar-name">${escapeText(model)}</span><div class="bar-track"><div class="bar-fill" style="width:${mean}%"></div><span class="bar-error" style="left:${Math.max(0,mean-sd)}%;width:${Math.min(100,mean+sd)-Math.max(0,mean-sd)}%"></span></div><span class="bar-value">${mean.toFixed(1)} <span>± ${sd.toFixed(1)}</span></span></div>`).join('');
-  $('#benchmark-chart').setAttribute('aria-label', `${$('#chart-group').selectedOptions[0].text}, SR5 percent mean plus or minus population standard deviation: ${pairs.map(([m,a,b]) => `${m} ${a.toFixed(1)} plus or minus ${b.toFixed(1)}`).join('; ')}.`);
+  $('#benchmark-chart').setAttribute('aria-label', `${$('#chart-group').selectedOptions[0].text}, success rate in percent, mean plus or minus population standard deviation: ${pairs.map(([m,a,b]) => `${m} ${a.toFixed(1)} plus or minus ${b.toFixed(1)}`).join('; ')}.`);
 }
 function renderTable() {
   const search = $('#task-search').value.trim().toLowerCase();
@@ -206,7 +206,7 @@ function renderTable() {
       return `<td class="${mean === best ? 'best' : ''}"${mean === best ? ' aria-label="'+mean.toFixed(1)+' plus or minus '+sd.toFixed(1)+', best mean"' : ''}>${mean.toFixed(1)} <span class="sd">± ${sd.toFixed(1)}</span></td>`;
     }).join('')}</tr>`;
   }).join('') || '<tr class="empty-row"><td colspan="6">No tasks match your search.</td></tr>';
-  $('#table-count').textContent = `Showing ${visible.length} of ${total} tasks · SR5 (%)`;
+  $('#table-count').textContent = `Showing ${visible.length} of ${total} tasks · Success rate (%)`;
   $('#show-tasks').hidden = total <= 8;
   $('#show-tasks').textContent = expanded ? 'Show fewer tasks ↑' : `Show all ${total} tasks ↓`;
   $('#show-tasks').setAttribute('aria-expanded', String(expanded));
